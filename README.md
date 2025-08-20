@@ -1,4 +1,4 @@
-# 🤖 Chatbot de IA Local com Transcrição de Áudio - Rede Comunitária Portal Sem Porteiras
+# Chatbot de IA Local com Transcrição de Áudio - Rede Comunitária Portal Sem Porteiras
 
 Um chatbot de inteligência artificial que roda localmente na rede comunitária, com funcionalidades de transcrição de áudio e processamento de PDFs, sem necessidade de internet externa. Desenvolvido para a **Rede Comunitária Portal Sem Porteiras**.
 

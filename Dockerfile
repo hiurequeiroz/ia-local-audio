@@ -1,20 +1,23 @@
-FROM python:3.11-slim
+FROM python:3.9-slim
 
 # Instalar dependências do sistema
 RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    libsndfile1 \
+    libportaudio2 \
+    portaudio19-dev \
+    python3-dev \
     gcc \
     g++ \
-    tesseract-ocr \
-    tesseract-ocr-por \
-    tesseract-ocr-eng \
-    poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
 # Definir diretório de trabalho
 WORKDIR /app
 
-# Copiar requirements e instalar dependências Python
+# Copiar requirements primeiro para aproveitar cache do Docker
 COPY requirements.txt .
+
+# Instalar dependências Python
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar código da aplicação
